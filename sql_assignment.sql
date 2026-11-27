@@ -150,7 +150,53 @@ ALTER TABLE users
 ALTER COLUMN username TYPE VARCHAR (100);
 
 
+/*Display usernames and total posts,including users with zero posts*/
 
+SELECT
+    users.username,
+    COUNT(posts.post_id) AS total_posts
+FROM users
+LEFT JOIN posts
+ON users.users_id = posts.user_id
+GROUP BY users.users_id, users.username;
+
+
+/*Display five most liked posts*/
+
+SELECT
+    posts.content,
+    users.username,
+    COUNT(likes.like_id) AS total_likes
+FROM posts
+INNER JOIN users
+ON posts.user_id = users.users_id
+LEFT JOIN likes
+ON posts.post_id = likes.post_id
+GROUP BY posts.post_id, posts.content, users.username
+ORDER BY total_likes DESC
+LIMIT 5;
+
+
+/*Find users who have never created posts*/
+
+SELECT users.*
+FROM users
+LEFT JOIN posts
+ON users.users_id = posts.user_id
+WHERE posts.post_id IS NULL;
+
+
+/*Display usernames, posts and comments*/
+
+SELECT
+    users.username,
+    posts.content,
+    comments.comment_text
+FROM users
+INNER JOIN posts
+ON users.users_id = posts.user_id
+INNER JOIN comments
+ON posts.post_id = comments.post_id;
 
 
 
